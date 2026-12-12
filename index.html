@@ -1,0 +1,590 @@
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOISE BREAK</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100e15;color:ivory;font:bold 16px system-ui;--r:#ef1641;--y:#ffdb44}main{max-width:1100px;margin:auto;padding:2vw}header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font:italic 1000 clamp(22px,5vw,56px)/1 Arial;margin:0;letter-spacing:-.065em}em{color:var(--r)}button{font:inherit;cursor:pointer;border:0;background:ivory;color:#100e15;padding:10px;transform:skew(-5deg)}button:hover:enabled{background:var(--y);translate:0 -4px}button:disabled{opacity:.5;cursor:default}
+article{margin:18px 0 8px;background:linear-gradient(149deg,transparent 45%,ivory 45% 46%,#100e15 46% 50%,transparent 50%),radial-gradient(#890f31 1px,transparent 1.5px) 0 0/6px 6px,var(--r);clip-path:polygon(0 3%,100% 0,100% 96%,0 100%);position:relative;overflow:hidden}#intent{position:absolute;right:4%;top:6%;color:var(--y);background:#100e15;padding:5px 12px;transform:rotate(3deg)}section>div{width:43%}section>div+div{text-align:right}label{display:block;height:9px;background:#45404e;margin:5px 0}i{display:block;background:var(--r);height:100%;transition:width .2s}#line{color:var(--y);text-align:center;margin:12px 0}nav{display:flex;justify-content:center;gap:1.2%;margin:16px auto 22px}nav button{width:18%;max-width:158px;min-height:150px;padding:6px;box-shadow:4px 5px var(--r);font-size:clamp(13px,2vw,19px)}small{display:block;font-size:.8em}b{display:block;background:#100e15;color:ivory;text-align:left;padding:2px 6px}strong{display:block;font:900 italic 46px Arial;color:var(--r)}footer button{background:var(--r);color:white}footer span{color:var(--y);font-size:22px}dialog{color:ivory;background:#100e15;border:4px solid ivory;text-align:center;width:min(700px,96%)}dialog::backdrop{background:#100e15dc}dialog button{margin:6px;width:28%} @media(max-width:600px){main{padding:14px 8px;font-size:13px}article{margin-top:12px}svg{height:49vw;object-fit:cover}nav button{padding:3px;min-height:125px;box-shadow:2px 3px var(--r)}strong{font-size:34px}dialog{padding:6px}dialog button{padding:4px;margin:3px}footer span{font-size:17px}}
+
+body{background:radial-gradient(#262129 1px,transparent 1px) 0 0/6px 6px,#0d0b10}
+main{padding:12px 2vw}article{background:url(city.png) center 40%/cover;height:clamp(260px,45vh,530px);margin:9px 0;isolation:isolate}
+#eye{height:88%;width:46%;object-fit:contain;right:1%;top:10%;animation:float 3s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-5%) rotate(-3deg)}}
+#intent{top:8%;right:6%;border:2px solid ivory}
+#burst{background:#362e3a;color:ivory;border:2px solid #71677a;font-size:14px}
+#burst:enabled{background:var(--y);color:black;box-shadow:4px 4px var(--r);animation:pulse .6s alternate infinite}
+@keyframes pulse{to{scale:1.05}}
+#cut{position:fixed;inset:0;z-index:5;background:#090910;overflow:hidden;display:none;place-items:center}
+#cut.show{display:grid}
+#cut:before{content:'';position:absolute;inset:0;background:url(mio.png) 75% 24%/120% auto no-repeat,repeating-linear-gradient(-10deg,#df002a 0 10px,#91122a 12px 14px);clip-path:polygon(0 32%,100% 6%,100% 65%,0 89%);animation:zoom 1.25s both}
+@keyframes zoom{from{translate:-100%}20%{translate:0}80%{scale:1.15}to{scale:1.6;filter:brightness(4)}}
+#cut h1{position:relative;background:var(--y);color:black;padding:8px 4vw;transform:rotate(-9deg);font-size:9vw;top:22%;animation:enter .4s}
+@keyframes enter{from{translate:100%}}
+#hit{position:absolute;top:35%;right:17%;font:italic 1000 70px Arial;color:var(--y);text-shadow:4px 4px black;opacity:0}
+#road{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;align-items:center;background:linear-gradient(transparent 49%,white 49% 51%,transparent 51%);margin:20px auto;font-size:13px}
+#road span{background:#28212c;padding:10px 2px;margin:3px;display:block}
+#road .on{background:var(--y);color:black}
+dialog{box-shadow:8px 8px var(--r)}dialog .route{width:43%;padding:14px 4px}dialog h2{color:var(--y)}
+nav button,dialog button:has(strong){background:linear-gradient(155deg,#fffcef 65%,#ded6c5);border:2px solid #fff}
+strong{background:repeating-linear-gradient(-45deg,#141018 0 4px,#241f29 4px 6px);margin-bottom:4px;color:#ff3151}
+#sound{font-size:12px;background:transparent;color:white;border:1px solid}
+@media(max-width:700px){article{height:58vw;min-height:0}#eye{width:48%}#intent{padding:3px;right:2%}#burst{font-size:12px;padding:7px}footer{flex-wrap:wrap}#pile{font-size:11px}header button{padding:5px}#road{font-size:10px}#stage{font-size:11px}#sound{font-size:10px}section>div{width:49%}}
+
+article{background-size:100% 100%;height:clamp(240px,min(48vh,55vw),540px);container-type:size}
+#eye{position:absolute;top:14%;height:60%;width:36%;right:7%}
+#girl{position:absolute;width:auto;height:88%;aspect-ratio:1.5;bottom:5%;left:22%;translate:-15% 0;transform-origin:15% 97%;pointer-events:none;filter:drop-shadow(1px 1px 0 #fff4df) drop-shadow(-2px 1px 1px black)}
+#pose{height:100%;background:url(poses.png) center/contain no-repeat;clip-path:polygon(0 0,29% 0,29% 70%,26% 100%,0 100%);transform-origin:15% 97%;animation:idle 3s ease-in-out infinite}
+@keyframes idle{50%{transform:rotate(1deg) scaleY(.985)}}
+.shadow{position:absolute;background:#06040ae6;filter:blur(3px);width:24%;height:5%;left:10%;bottom:6%;border-radius:100%}
+.shadow.far{bottom:18%;left:65%;width:20%;opacity:.7}
+#shot,#guard{position:absolute;opacity:0;pointer-events:none}
+#shot{width:13%;height:4%;border-radius:100%;background:white;box-shadow:0 0 8px 4px gold,0 0 24px 8px red}
+#shot:after{content:'';position:absolute;inset:-250% 0 -250% 65%;border:4px solid #fff;border-radius:100%;box-shadow:0 0 12px gold,inset 0 0 8px gold}
+#guard{height:73%;width:20%;top:17%;left:20%;border:4px solid #aeffff;border-radius:50%;background:linear-gradient(90deg,transparent,#33eaff77);box-shadow:0 0 16px cyan,inset -8px 0 22px cyan}
+#hit{font-size:clamp(30px,7vw,76px);z-index:2}
+#intent{font-size:clamp(11px,1.6vw,16px);top:6%}
+@media(max-width:700px){article{height:min(60vw,46vh);min-height:0}#girl{height:83%}#eye{width:39%;right:4%}}
+[hidden]{display:none!important}
+body{margin:0;--paper:#fff6df;color:var(--paper);font-family:system-ui,sans-serif}
+button{touch-action:manipulation;transition:translate .13s,background-color .13s}
+button:focus-visible{outline:3px solid #51eaff;outline-offset:3px}
+#title{position:relative;min-height:100svh;display:grid;align-items:center;isolation:isolate;overflow:hidden;background:#190a13 url(city.png) center/cover}
+#title:before,#title:after{content:'';position:absolute;inset:0;z-index:-1}
+#title:before{background:linear-gradient(100deg,#090710ed 12%,#0a071170 50%,transparent 70%),linear-gradient(transparent 62%,#090710)}
+#title:after{background:url(mio.png) right bottom/contain no-repeat;left:31%;filter:drop-shadow(-6px 3px #100d16);animation:intro .55s ease-out}
+@keyframes intro{from{translate:12% 0;opacity:0}}
+#cover{padding:5vw;width:fit-content;max-width:100vw}
+#cover h1{font:bold italic clamp(74px,13.5vw,190px)/.78 Arial;letter-spacing:-.095em;transform:rotate(-7deg);text-shadow:5px 6px #0c0810,-3px 4px #0c0810;margin:5vh 0 6vh -1vw}
+#cover em{color:#ff1841;-webkit-text-stroke:1px #170c12}
+#cover p{background:#0a0810e8;width:fit-content;max-width:100%;font-size:clamp(13px,1.6vw,18px);padding:8px 12px;line-height:1.65}
+.tag{display:inline-block;color:black;background:var(--y);font:bold italic 13px Arial;letter-spacing:.14em;padding:6px 12px;transform:rotate(-4deg)}
+#actions{display:flex;flex-wrap:wrap;gap:9px;max-width:430px}
+#actions button{box-shadow:4px 4px black}
+#actions .go{font-size:21px;flex-basis:85%;text-align:left}
+.go,dialog .go{background:var(--r);color:white}
+.go:hover:enabled{color:black}
+#hint{font-size:12px;color:#ddd;display:block;margin-top:18px;text-shadow:0 1px 4px black}
+dialog{background:linear-gradient(148deg,#241722,#0c0910 44%);max-height:94svh;padding:clamp(12px,3vw,30px);border:2px solid var(--paper)}
+dialog h1{font-size:clamp(30px,6vw,60px)}
+dialog h2{margin:10px 0}
+dialog p{line-height:1.6;font-size:14px}
+dialog button{width:auto;min-width:22%}
+dialog button:has(strong){width:29%;margin:1%;min-height:145px;vertical-align:top}
+dialog .option{display:block;width:94%;margin:10px auto;text-align:left;padding:12px}
+.option small{margin-top:5px}
+.track{display:flex;align-items:center;justify-content:center;margin:22px auto;gap:5px;background:linear-gradient(transparent 47%,#887883 47% 53%,transparent 53%)}
+.track span{background:#342a35;flex:1;padding:10px 1px;font-size:12px;transform:skew(-6deg)}
+.track .done{background:#bb163b}
+.track .now{background:var(--y);color:black}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(114px,1fr));gap:8px;margin:12px 0}
+.list button,.list div{font-size:14px;background:var(--paper);color:#100d15;width:100%!important;margin:0!important;min-height:0!important;padding:6px}
+.list strong{font-size:26px}
+.rules{font-size:14px;text-align:left;line-height:1.65}
+.rules li{margin-bottom:8px}
+#enemyArt{width:100%;height:100%;object-fit:contain}
+#eye{display:grid;place-items:center;filter:drop-shadow(2px 2px 0 #ffe9c0)}
+#eye canvas{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}#eye{grid-template:100% / 100%}
+#intent{right:3%;top:5%;transform:rotate(2deg)}
+article:before{content:'';position:absolute;inset:0;background:var(--sky,transparent);mix-blend-mode:color;pointer-events:none}
+nav button{min-height:140px;position:relative}
+nav button:disabled{opacity:.58}
+nav strong,dialog strong{color:var(--ink,#ff3151)}
+nav b,dialog b{font-size:14px}
+#tools{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-top:12px;color:#dfd8d2;font-size:12px}
+#tools button,#pile,#menu{font-size:13px;color:ivory;border:1px solid #897f84;background:#1e1922;padding:7px}
+#tools button:hover,#pile:hover,#menu:hover,#sound:hover{color:#ffd842}
+#log{font-size:12px;color:#f7d4b6;flex:1;text-align:center}
+#stage{font-size:14px}
+#status{font-size:12px;min-height:18px;text-align:center;color:#e3dfda}
+#cards{margin:10px 0 16px}
+#line{margin:8px 0 0;font-size:14px;min-height:21px}
+article{height:clamp(222px,min(43svh,54vw),500px)}
+#end{box-shadow:3px 3px white}
+main{padding-top:8px}
+#sound{padding:7px}
+@media(max-width:760px){
+#title:after{left:0;bottom:auto;height:67svh;background-position:top right;background-size:cover;mask-image:linear-gradient(black 55%,transparent)}
+#cover{padding-top:28svh;width:100%;align-self:end;background:linear-gradient(transparent,#0c0810 86%)}
+#cover h1{font-size:min(18vw,14svh);margin:3vh 0 4vh}
+#actions .go{flex-basis:98%}
+header h1{font-size:23px}
+#stage{font-size:11px}
+#menu,#sound{padding:5px;font-size:11px}
+article{height:min(57vw,39svh)}
+#tools{flex-wrap:wrap}
+#log{font-size:11px}
+#cards button{width:19%;font-size:12px;min-height:123px;padding:3px;box-shadow:2px 3px var(--r)}
+nav small{font-size:10px}
+#cards strong{font-size:30px}
+#cards{gap:1%}
+footer{gap:4px}
+footer button,#burst,#pile{font-size:11px;padding:7px 4px}
+footer span{font-size:15px}
+dialog button{font-size:13px}
+dialog button:has(strong){font-size:12px;padding:4px}
+.track span{font-size:10px}
+#intent{font-size:10px;max-width:51%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<div id="title"><div id="cover"><span class="tag">TOKYO　//　00:00</span><h1>NOISE<br><em>BREAK</em></h1>
+<p>街から音が消えた。<br>ミオの最後の放送で、東京を取り戻せ。</p><div id="actions"></div><span id="hint"></span></div></div>
+<main hidden><header><h1>NOISE <em>BREAK</em></h1><div id="stage"></div><button id="sound" onclick="toggleSound()">音 OFF</button><button id="menu" onclick="home()">中断</button></header>
+<article><div class="shadow far"></div><div class="shadow"></div><div id="girl"><div id="pose"></div></div><div id="guard"></div><div id="eye"></div><div id="shot"></div><div id="hit"></div><div id="intent"></div></article>
+<section><div id="player"></div><div id="enemy"></div></section>
+<div id="line" aria-live="polite"></div><div id="status"></div><nav id="cards"></nav>
+<footer><span id="energy"></span><button id="burst" onclick="special()"></button><button id="pile" onclick="inspectDeck()"></button><button id="end" onclick="endTurn()">ターン終了 ➜</button></footer>
+<div id="tools"><button onclick="inspectDeck()">デッキ</button><span id="log"></span><button onclick="guide()">遊び方</button></div></main><div id="cut"><h1>OVERDRIVE!!</h1></div><dialog id="modal"></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const types=[
+ ['パルス','↯',1,7,0],['ガード','◇',1,0,6],['共鳴','◎',1,4,4],['過負荷','✸',2,17,0],
+ ['閃光','ϟ',0,5,0],['結界','⬡',1,0,13],['反響','✦',1,9,6],['消去','✕',2,25,0],
+ ['加速','»',0,0,3,'1枚引く'],['逆流','⟲',1,5,0,'防御分も攻撃'],['充電','⚡',1,0,7,'必殺 +2'],
+ ['連鎖','∞',1,5,0,'使用済×4加算'],['再生','✚',1,0,4,'HP +4・消耗'],['残響','◈',2,12,9,'1枚引く'],
+ ['放電','✴',0,3,0,'必殺残量×2加算'],['増幅','▲',1,0,3,'以後攻撃+3・消耗']
+]
+const zones=[
+ ['エコー','屋上アンテナ',48,[6,9,5],'最初の電波をつかんだ。'],
+ ['ハウル','高架線',73,[8,13,6],'遠吠えが大きくなる。長期戦に注意。'],
+ ['カゲロウ','稲荷横丁',92,[9,8,16],'青い炎が必殺ゲージを奪う。'],
+ ['アンプ','地下ホール',116,[6,19,12],'低音が響く。装甲は毎ターン再生する。'],
+ ['ノイズコア','放送塔',155,[13,19,11,22],'ここで決める。街に音を返そう。']
+]
+const slot='noise-break/save/v1',record='noise-break/record/v1'
+let deck,hp,level,foe,turn,shield,energy,hand,draw,discard,attack,charge,boost,elite,
+    phase,choices,amp,used,armor,hard,rounds,wonElite,drain,foeMax,played
+let locked=false,audio,sound=false,saved=null,best={wins:0,hard:0},storage=true
+const modal=$('modal'),main=document.querySelector('main')
+try{
+ saved=JSON.parse(localStorage.getItem(slot))
+ best=JSON.parse(localStorage.getItem(record))||best
+}catch{storage=false}
+function persist(){
+ try{
+  if(saved)localStorage.setItem(slot,JSON.stringify(saved))
+  else localStorage.removeItem(slot)
+  localStorage.setItem(record,JSON.stringify(best))
+ }catch{storage=false}
+ $('log').textContent=storage?'自動保存済み':'保存不可・この画面でのみ継続'
+}
+function save(){
+ saved=JSON.parse(JSON.stringify({deck,hp,level,foe,turn,shield,energy,hand,draw,discard,attack,charge,boost,elite,phase,choices,amp,used,armor,hard,rounds,wonElite,drain,foeMax,played}))
+ persist()
+}
+function popup(html){
+ modal.innerHTML=html
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+function home(){
+ if(locked)return
+ if(sound)toggleSound()
+ modal.close();main.hidden=true;$('title').hidden=false
+ $('actions').innerHTML=(saved?'<button class="go" onclick="resume()">続きから　▶　区間 '+(saved.level+1)+' / 5</button>':'')+
+ '<button class="'+(saved?'':'go')+'" onclick="newRun(false)">ゲーム開始　▶</button><button onclick="guide()">遊び方</button>'+
+ (best.wins?'<button onclick="newRun(true)">高難度</button>':'')
+ $('hint').textContent=(storage?'全5戦　／　このブラウザに自動保存':'この環境では保存できません')+(best.wins?'　／　クリア '+best.wins+' 回':'')
+}
+function guide(){
+ if(locked)return
+ popup('<h2>放送を取り戻せ</h2><ol class="rules"><li>全5戦。敵のHPを0にすると勝利。ミオのHPと必殺ゲージは次の戦闘に引き継ぐ。</li><li>毎ターンのエナジーは3。カード左上が消費量。右上の攻撃予告を見て防御しよう。ターン終了で防御と手札がリセットされる。敵の装甲は攻撃ダメージを吸収する。</li><li>カードを5枚使うと必殺技が点灯。エナジーを使わず24ダメージ。装甲を無視する。</li><li>使ったカードは捨札になり、山札が尽きると再利用。消耗カードはその戦闘で1回だけ。「使用済」は今ターンに使ったカードの枚数。手札の攻撃値には条件による加算分も含む。</li><li>戦闘後はカードとルートを選ぶ。強敵を倒すと以後の攻撃カードが強くなる。最後の敵はHP半分以下で次のターンから攻撃が増す。</li></ol><button onclick="modal.close()">戻る</button>')
+}
+function newRun(difficult){
+ if(saved&&!confirm('保存中の冒険を終了し、新しいゲームを始めますか？'))return
+ hard=difficult;deck=[0,0,0,1,1,1,2,2,3,4];hp=48;level=charge=boost=wonElite=rounds=played=0
+ choices=[];elite=false;start()
+}
+function resume(){
+ $('log').textContent=storage?'自動保存済み':'保存不可'
+ ;({deck,hp,level,foe,turn,shield,energy,hand,draw,discard,attack,charge,boost,elite,phase,choices,amp,used,armor,hard,rounds,wonElite,drain,foeMax,played}=saved)
+ saved=structuredClone(saved)
+ scene();render('通信を再開した')
+ if(phase==='reward')rewardScreen()
+ if(phase==='route')route()
+ if(phase==='forge')forge()
+}
+function inspectDeck(){
+ if(locked)return
+ const group=(title,list)=>'<h3>'+title+'　'+list.length+'枚</h3><div class="list">'+list.map(id=>'<div>'+face(id,true)+'</div>').join('')+'</div>'
+ popup('<h2>デッキ</h2><p>攻撃補正 +'+boost+'　／　戦闘中のみ +'+amp+'</p>'+group('全カード',deck)+group('山札・順不同',[...draw].sort((a,b)=>a-b))+group('捨札',discard)+'<button onclick="modal.close()">閉じる</button>')
+}
+function track(){
+ return '<div class="track">'+zones.map(([name],i)=>'<span class="'+(i<=level?'done':i===level+1?'now':'')+'">'+(i<=level?'✓ ':i+1+' ')+name+'</span>').join('')+'</div>'
+}
+function finish(){
+ const win=hp>0
+ if(!win||level===4){
+  phase='end';saved=null
+  if(win){best.wins++;if(hard)best.hard++}
+  persist()
+  ;(win?[440,554,660,880]:[330,247,165]).forEach((n,i)=>tone(n,.45,i*.16))
+  popup('<span class="tag">'+(hard?'HARD':'NORMAL')+'　//　'+(level+1)+' OF 5</span><h1 style="margin:26px 0">'+(win?'ON AIR!':'SIGNAL LOST')+'</h1><h2>'+(win?'東京に音が戻った。':zones[level][0]+'に敗れた')+'</h2><p>'+(win?'「聴こえる？ こちらミオ。次は、君のリクエストを。」<br>'+(hard?'高難度クリア！':'高難度モードで再挑戦できます。'):'次は敵の予告に合わせて防御を残そう。')+'</p><p>撃破 '+(level+Number(win))+'体　／　強敵 '+wonElite+'体<br>'+rounds+'ターン　／　使用カード '+played+'枚</p><button class="go" onclick="newRun(hard)">もう一度</button><button onclick="home()">タイトルへ</button>')
+  return
+ }
+ if(elite){boost+=2;wonElite++}
+ choices=shuffle(Array.from({length:12},(_,i)=>i+4)).slice(0,3)
+ amp=0;phase='reward';save();rewardScreen()
+}
+function rewardScreen(){
+ popup('<h1>TRACK CLEAR</h1><h2>'+zones[level][0]+' 撃破</h2><p>'+(elite?'強敵ボーナス！ 以降の攻撃 +2<br>':'')+'デッキに加えるカードを1枚選択</p>'+choices.map(id=>'<button onclick="reward('+id+')">'+face(id,true)+'</button>').join('')+'<p><button onclick="reward(-1)">追加せず HP +4</button></p>')
+}
+function reward(id){
+ if(id>=0)deck.push(id)
+ else hp=Math.min(48,hp+4)
+ phase='route';save();route()
+}
+function route(){
+ const z=zones[level+1]
+ popup('<h2>次の区間　'+z[1]+'</h2>'+track()+'<p>ミオ　HP '+hp+' / 48　　必殺 '+charge+'/5　　攻撃 +'+boost+'</p><button class="option" onclick="advance(0)">✚　休息<small>HPを16回復</small></button><button class="option" onclick="forge()">▲　調律<small>好きなカードを1枚強化する</small></button>'+(level<3?'<button class="option" onclick="advance(1)">★　強敵に挑む<small>次の敵のHP +14、攻撃 +2。勝てば以降の攻撃 +2</small></button>':'')+'<p>次の敵　'+z[0]+'　／　'+z[4]+'</p>')
+}
+function forge(){
+ phase='forge';save()
+ popup('<h2>強化するカードを選択</h2><p>強化後の値を表示。1枚につき1回まで。</p><div class="list">'+deck.map((id,i)=>id<100?'<button onclick="advance(2,'+i+')">'+face(id+100,true)+'</button>':'').join('')+'</div><button onclick="phase=\'route\';save();route()">戻る</button>')
+}
+function advance(path,i){
+ if(path===0)hp=Math.min(48,hp+16)
+ if(path===2)deck[i]+=100
+ elite=path===1;level++;start()
+}
+function toggleSound(){
+ sound=!sound
+ if(sound)audio??=new AudioContext()
+ $('sound').textContent=sound?'音 ON':'音 OFF'
+ tone(650)
+ if(sound){audio.resume();beat=0;beatTime=audio.currentTime;musicTimer=setInterval(music,50)}else clearInterval(musicTimer)
+}
+let musicTimer,beat=0,beatTime=0
+function music(){
+ if(!sound||main.hidden||document.hidden||phase!=='battle')return
+ const now=audio.currentTime
+ if(beatTime<now)beatTime=now
+ while(beatTime<now+.12){
+  const root=[55,65.406,49,41.203][Math.floor(beat/16)%4]
+  const synth=(f,type,vol,dur,end=f)=>{
+   const osc=audio.createOscillator(),g=audio.createGain()
+   osc.type=type;osc.frequency.setValueAtTime(f,beatTime)
+   osc.frequency.exponentialRampToValueAtTime(end,beatTime+dur)
+   g.gain.setValueAtTime(.0001,beatTime)
+   g.gain.exponentialRampToValueAtTime(vol,beatTime+.007)
+   g.gain.exponentialRampToValueAtTime(.0001,beatTime+dur)
+   osc.connect(g).connect(audio.destination);osc.start(beatTime);osc.stop(beatTime+dur)
+  }
+  if(beat%4===0)synth(130,'sine',.095,.19,36)
+  if([0,3,6,8,11,14].includes(beat%16))synth(root*(beat%8===6?2:1),'triangle',.085,.31)
+  if(beat%4===2)synth(6400,'square',.004,.045,3100)
+  if(beat%2===1)synth(root*[4,6,8,12,8,6,9,6][Math.floor(beat%16/2)],'sine',.019,.3)
+  beat++;beatTime+=level===4?.114:.132
+ }
+}
+function tone(f,t=.12,delay=0){
+ if(!sound)return
+ let o=audio.createOscillator(),g=audio.createGain(),now=audio.currentTime+delay
+ o.type='triangle';o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(f/2,now+t)
+ g.gain.setValueAtTime(.17,now);g.gain.exponentialRampToValueAtTime(.001,now+t)
+ o.connect(g).connect(audio.destination);o.start(now);o.stop(now+t)
+}
+
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+function barrier(){
+ $('guard').animate([{opacity:0,scale:.55},{opacity:1,scale:1,offset:.25},{opacity:0,scale:1.1}],480)
+ tone(880)
+}
+function wave(reverse){
+ let left=25,top=36
+ if(!reverse&&motion.hand){
+  const box=$('pose').querySelector('canvas').getBoundingClientRect()
+  const arena=document.querySelector('article').getBoundingClientRect()
+  left=100*(box.left-arena.left+motion.hand.x*box.width/1024)/arena.width-9
+  top=100*(box.top-arena.top+motion.hand.y*box.height/1024)/arena.height-2
+ }
+ const path=[{left:left+'%',top:top+'%',opacity:0},{left:(left+6)+'%',top:top+'%',opacity:1,offset:.2},{left:'64%',top:'41%',opacity:1}]
+ $('shot').animate(path,{duration:210,direction:reverse?'reverse':'normal'})
+}
+async function cast(){
+ act('cast')
+ await wait(125)
+ tone(450)
+ await wait(105)
+ wave(false)
+ await wait(210)
+}
+function impact(n){
+ $('hit').style.left='69%';$('hit').style.right='auto'
+
+ $('hit').textContent='−'+n
+ $('hit').animate([{opacity:1,scale:1.6},{opacity:1,scale:1,translate:'0 -25px',offset:.7},{opacity:0,translate:'0 -40px'}],650)
+ $('eye').animate([{translate:'22px 0',opacity:.3},{translate:'0',opacity:1}],240)
+ tone(180,.2)
+}
+function special(){
+ if(locked||phase!=="battle"||charge<5)return
+ locked=true;charge=0
+ $('cut').className='show'
+ ;[220,330,440,660,880].forEach((f,i)=>tone(f,.35,i*.14))
+ setTimeout(async()=>{
+ $('cut').className='';await cast();foe=Math.max(0,foe-24);impact(24);tone(90,.7)
+ document.querySelector('article').animate([0,-16,11,-8,4,0].map(x=>({translate:x+'px'})),360)
+ render('オーバードライブ！ 24ダメージ')
+ await recover()
+ },1240)
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function bar(h,m){return h+' / '+m+'<label><i style="width:'+100*h/m+'%"></i></label>'}
+function scene(){
+ modal.close();$('title').hidden=true;main.hidden=false
+ const art=$('eye')
+ art.style.scale=[.76,.91,.85,.96,1.12][level]
+ art.style.filter=elite?'drop-shadow(0 0 9px gold)':'drop-shadow(2px 2px 0 #ffe9c0)'
+ document.querySelector('article').style.setProperty('--sky',['transparent','#ef7347','#7157ec','#b22467','#f50122'][level])
+ art.innerHTML=level===4?'<img id="enemyArt" src="core.png" alt="ノイズコア">':'<canvas width="670" height="700"></canvas>'
+ if(level===4)return
+ const canvas=art.firstChild,c=canvas.getContext('2d'),img=new Image()
+ const [x,y,w,h]=[[0,65,626,485],[629,0,625,563],[0,567,587,651],[590,562,664,680]][level]
+ img.onload=()=>c.drawImage(img,x,y,w,h,(670-w)/2,(700-h)/2,w,h)
+ img.src='enemies.png'
+}
+function start(){
+ phase='battle';scene()
+ foe=foeMax=zones[level][2]+(elite?14:0)+(hard?level*9+10:0)
+ turn=amp=0;draw=shuffle([...deck]);discard=[];next()
+}
+function pull(){
+ if(!draw.length){draw=shuffle(discard);discard=[]}
+ if(draw.length)hand.push(draw.pop())
+}
+function next(){
+ turn++;rounds++;energy=3;shield=used=0
+ const pattern=zones[level][3]
+ attack=pattern[(turn-1)%pattern.length]+(elite?2:0)+(hard?4:0)
+ if(level===1)attack+=turn-1
+ if(level===4&&foe*2<=foeMax)attack+=4
+ drain=level===2&&turn%3===2
+ armor=level===3?5:0
+ hand=[];for(let i=0;i<5;i++)pull()
+ render(turn===1?zones[level][4]:'敵の攻撃までに防御を整えよう')
+ save()
+}
+function stats(id,preview=false){
+ let n=id%100,[name,icon,c,a,d,extra='']=types[n]
+ if(id>=100){name+='+';if(a)a+=d?3:5;if(d)d+=types[n][3]?3:5}
+ if(a)a+=boost+(preview?0:amp)
+ if(!preview){
+  if(n===9)a+=shield
+  if(n===11)a+=used*4
+  if(n===14)a+=charge*2
+ }
+ return {n,name,icon,c,a,d,extra}
+}
+function face(id,preview=false){
+ const {name,icon,c,a,d,extra}=stats(id,preview)
+ return '<b>⚡ '+c+'</b><strong style="--ink:'+(a?d?'#ffcf47':'#ff3558':'#69e9ff')+'">'+icon+'</strong>'+name+'<small>'+(a?'攻撃'+a:'')+' '+(d?'防御'+d:'')+'</small><small>'+extra+'</small>'
+}
+function render(msg){
+ $('burst').disabled=charge<5
+ $('burst').textContent=charge===5?'必殺技 ✦ 24':'必殺技 '+charge+'/5'
+ $('stage').textContent=(hard?'★ ':'')+(level+1)+'/5　T'+turn
+ $('intent').textContent='攻撃 '+attack+(drain?' ＋ 必殺 −2':'')+(armor?'　装甲 '+armor:'')
+ $('player').innerHTML='ミオ　防御 '+shield+'　'+bar(hp,48)
+ $('enemy').innerHTML=(elite?'★ ':'')+zones[level][0]+'　'+bar(foe,foeMax)
+ $('energy').textContent='⚡ '+energy+'/3'
+ $('pile').textContent='山札 '+draw.length+' / 捨札 '+discard.length
+ $('line').textContent=msg
+ $('status').textContent='被ダメージ予測 '+Math.max(0,attack-shield)+'　｜　使用済 '+used+'枚　｜　攻撃 +'+(amp+boost)
+ $('cards').innerHTML=hand.map((id,i)=>'<button onclick="play('+i+')" '+(types[id%100][2]>energy?'disabled':'')+'>'+face(id)+'</button>').join('')
+ if(!hand.some(id=>types[id%100][2]<=energy)&&foe&&hp)$('line').textContent+=charge===5?'　必殺技が使える！':'　ターン終了へ'
+}
+async function play(i){
+ if(locked||phase!=='battle'||hand[i]===undefined)return
+ const id=hand[i],{n,name,c:cost,a,d}=stats(id)
+ if(cost>energy)return
+ locked=true;used++;played++
+ charge=Math.min(5,charge+(n===10?3:1))
+ energy-=cost;shield+=d
+ const dealt=Math.max(0,a-armor)
+ armor=Math.max(0,armor-a)
+ foe=Math.max(0,foe-dealt)
+ hand.splice(i,1)
+ if(n===8||n===13)pull()
+ if(n===12)hp=Math.min(48,hp+4)
+ else if(n===15)amp+=3
+ else discard.push(id)
+ if(d)barrier()
+ if(a){await cast();impact(dealt)}
+ else {act('guard');await wait(290)}
+ render(name+'！ '+(a?dealt+'ダメージ ':'')+(d?'防御 +'+d:''))
+ await recover()
+}
+async function recover(){
+ await wait(160)
+ locked=false
+ if(!foe)finish()
+ else save()
+}
+function recoil(damage){
+ act('hurt')
+ const heavy=damage>=9, arena=document.querySelector('article')
+ const amount=heavy?12:8
+ tone(145,.15);tone(74,.4,.055)
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const fx=document.createElement('div')
+ fx.style.cssText='position:absolute;left:22%;top:39%;pointer-events:none'
+ arena.append(fx)
+ for(let i=0;i<17;i++){
+  const ray=document.createElement('div'),a=i*137.5,d=(heavy?130:96)*(1+i%4*.22)
+  ray.style.cssText='position:absolute;background:'+(i%2?'#ffcf35':'#fff')+';width:42px;height:5px;clip-path:polygon(0 50%,80% 0,100% 50%,80% 100%);transform-origin:0 50%'
+  fx.append(ray)
+  const tr='rotate('+a+'deg) translateX('
+  ray.animate([{transform:tr+'0px) scale(1.7)'},{transform:tr+d*.55+'px) scale(.9)',offset:.35},{transform:tr+d+'px) scale(0)',opacity:0}],{duration:260+i%4*55,fill:'forwards'})
+ }
+ setTimeout(()=>fx.remove(),500)
+ arena.animate([0,-1,.65,-.45,.28,-.1,0].map(n=>({translate:n*amount+'px '+n*3+'px'})),260)
+ $('pose').animate([{filter:'brightness(4)'},{filter:'brightness(1.7) saturate(2)'},{filter:'none'}],180)
+}
+async function endTurn(){
+ if(locked||phase!=="battle")return
+ locked=true
+ let damage=Math.max(0,attack-shield)
+ $('line').textContent='敵の攻撃！'
+ $('eye').animate([{translate:'0'},{translate:'7% -6%',offset:.22},{translate:'-27% 8%',offset:.46},{translate:'0'}],670)
+ tone(240,.24)
+ await wait(235)
+ wave(true)
+ await wait(200)
+ if(shield){barrier();act('guard')}
+ if(damage){
+  recoil(damage)
+ }
+ $('hit').style.left='29%'
+ $('hit').textContent=damage?'−'+damage:'BLOCK'
+ $('hit').animate([{opacity:1},{opacity:1,translate:'0 -20px',offset:.7},{opacity:0,translate:'0 -35px'}],660)
+ if(drain)charge=Math.max(0,charge-2)
+ hp=Math.max(0,hp-damage)
+ shield=Math.max(0,shield-attack)
+ render(damage?'ミオに '+damage+' ダメージ':'完全防御！')
+ await wait(damage?790:510)
+
+ locked=false
+ if(!hp){finish();return}
+ discard.push(...hand);next()
+}
+modal.oncancel=e=>{if(phase!=='battle'&&!main.hidden)e.preventDefault()}
+home()
+</script><script>if(location.hostname==="127.0.0.1"&&location.port==="5177")location.replace("http://127.0.0.1:5178/")</script><style>
+#pose{animation:none;clip-path:none}
+#pose.ready{background:none}
+#pose canvas{height:100%;width:66.6667%;display:block;position:relative;left:-9.44%}
+</style>
+<script>
+const motion={kind:'',at:-10000}
+function act(kind){motion.kind=kind;motion.at=performance.now()}
+function rigMio(){
+ const impactArt=new Image()
+ impactArt.src='poses.png'
+ const sheet=new Image(),canvas=document.createElement('canvas')
+ canvas.width=canvas.height=1024
+ const c=canvas.getContext('2d'),{sin,cos,atan2,hypot,acos}=Math
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ // Texture rectangles, including the overlap hidden beneath each joint.
+ const atlas={
+  head:[49,24,343,308],hair:[420,37,405,327],body:[900,15,310,378],
+  upper:[108,424,208,369],lower:[537,433,168,355],hand:[962,458,168,330],
+  shorts:[31,889,380,356],thigh:[526,840,193,399],shin:[943,824,130,270],boot:[927,1050,226,197]
+ }
+ function part(name,x,y,ox,oy,s,r=0){
+  const [u,v,w,h]=atlas[name]
+  c.save();c.translate(x,y);c.rotate(r);c.scale(s,s)
+  c.drawImage(sheet,u,v,w,h,u-ox,v-oy,w,h);c.restore()
+ }
+ function link(name,a,b,u,v){
+  const theta=atan2(b.y-a.y,b.x-a.x)-atan2(v.y-u.y,v.x-u.x)
+  part(name,a.x,a.y,u.x,u.y,hypot(b.x-a.x,b.y-a.y)/hypot(v.x-u.x,v.y-u.y),theta)
+ }
+ const point=(x,y)=>({x,y})
+ const bone=(p,len,r)=>point(p.x-len*sin(r),p.y+len*cos(r))
+ function leg(hip,foot){
+  // Two-link inverse kinematics, with the boot anchored to the ground.
+  const dx=foot.x-hip.x,dy=foot.y-hip.y,L=hypot(dx,dy)
+  const angle=atan2(dy,dx)-acos(Math.min(1,(L*L+183**2-211**2)/(366*L)))
+  const knee=point(hip.x+183*cos(angle),hip.y+183*sin(angle))
+  link('shin',knee,foot,point(1016,854),point(1005,1090))
+  link('thigh',hip,knee,point(621,925),point(648,1203))
+  part('boot',foot.x,foot.y,1005,1090,.615)
+ }
+ function arm(shoulder,a,b,hand){
+  const elbow=bone(shoulder,135,a),wrist=bone(elbow,128,b)
+  const palm=bone(wrist,50,hand)
+  motion.hand=c.getTransform().transformPoint(palm)
+  part('hand',wrist.x,wrist.y,1030,492,.36,hand)
+  link('lower',elbow,wrist,point(624,482),point(637,754))
+  link('upper',shoulder,elbow,point(237,501),point(198,741))
+ }
+ function smooth(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+ let blink=2.7,last=-100
+ function frame(ms){
+  requestAnimationFrame(frame)
+  const age=ms-motion.at,active=age<810
+  if(main.hidden||document.hidden||$('modal').open||ms-last<(active?12:30))return
+  if(reduce.matches&&!active&&last>motion.at+680&&last>0&&ms-last<500)return
+  last=ms
+  const t=ms/1000,k=motion.kind
+  const pulse=(a,b,d,e)=>smooth((age-a)/(b-a))*(1-smooth((age-d)/(e-d)))
+  const wind=k==='cast'?pulse(0,105,105,220):0
+  const strike=k==='cast'?pulse(95,230,330,600):0
+  const hit=k==='hurt'?pulse(0,65,315,570):0
+  const brace=k==='hurt'?pulse(305,480,530,780):0
+  const kick=k==='hurt'?pulse(0,92,170,485):0
+  const block=k==='guard'?pulse(0,115,210,450):0
+  const relax=reduce.matches?0:1-Math.max(strike,wind,hit,brace,block)
+  const breath=sin(2*t+.13*sin(t))*relax,shift=sin(t*1.35)*relax
+  const x=364+7*shift+33*strike-19*wind-47*hit-12*brace-7*block
+  const y=518+3*sin(t*2.7)*relax+16*strike+14*wind+30*hit+58*brace+11*block
+  const lean=.014*shift+.25*strike-.12*wind-.32*hit+.21*brace+.07*block
+  c.clearRect(0,0,1024,1024)
+  // Hold the illustrated pain expression on contact, then settle onto bent knees.
+  const key=k==='hurt'&&!reduce.matches&&impactArt.naturalWidth?pulse(22,57,304,352):0
+  if(key){
+   c.save()
+   c.translate(358-51*kick,993)
+   c.rotate(-.105*kick)
+   c.translate(-1320,-993)
+   c.clip(new Path2D('M1092 0H1536V1024H1110L1103 265L1105 149Z'))
+   c.globalAlpha=key
+   c.drawImage(impactArt,0,0)
+   c.restore()
+   if(key===1)return
+  }
+  c.globalAlpha=1-key
+  leg(point(x+39,y),point(476,897))
+  leg(point(x-43,y),point(217,897))
+  part('shorts',x,y-85,225,927,.59,.025*shift)
+  c.save();c.translate(x,y-85);c.rotate(lean)
+  c.translate(0,-4*breath)
+  const nod=.026*sin(t*1.9-.6)*relax-.12*strike+.19*wind-.12*hit+.18*brace+.12*block
+  const wave=.105*sin(2*t-.9)*relax+.042*sin(3.8*t)*relax
+  const lag=k==='cast'?pulse(140,290,350,660):0
+  arm(point(26,-165),-.48-.18*breath+.72*strike+.6*hit+.2*block,
+      -2.25+.9*strike+.33*hit-.41*block,-2.7+1.2*strike)
+  c.save();c.translate(-27,-222);c.rotate(nod)
+  part('hair',-58,-68,791,151,.54,wave+.33*lag-.38*hit+.32*brace)
+  c.restore()
+  part('body',0,0,1091,360,.705)
+  c.save();c.translate(-27,-222);c.rotate(nod)
+  part('head',0,0,245,293,.62)
+  if(t>blink+.15)blink=t+2.2+Math.random()*3
+  if(brace>.65||hit>.35||block>.85||(!reduce.matches&&t>=blink)){
+   c.translate(-245*.62,-293*.62);c.scale(.62,.62)
+   c.fillStyle='#ffcfad';c.fill(new Path2D('M293 191Q321 188 336 212L325 224Q301 220 293 191'))
+   c.fillStyle='#270e13';c.fill(new Path2D('M295 202Q308 215 332 216Q306 223 295 202'))
+  }
+  c.restore()
+  arm(point(-69,-166),.24+.06*shift+.6*wind-2.0*strike-.85*hit-.56*brace-.74*block,
+      -.35+.065*sin(t*1.35-.55)*relax-1.51*strike-1.05*wind-1.98*hit-1.72*brace-2.09*block,
+      -.16-2.03*strike-1.4*wind-2.45*hit-2.54*block)
+  c.restore()
+  c.globalAlpha=1
+ }
+ sheet.onload=()=>{
+  $('pose').append(canvas);$('pose').classList.add('ready');requestAnimationFrame(frame)
+ }
+ sheet.src='rig.png'
+}
+rigMio()
+</script></html>
