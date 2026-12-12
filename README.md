@@ -8,7 +8,7 @@
 
 *紹介用に手札を固定したv2のデモです。選んだカードと「ターン終了」を黄色で示しています。*
 
-このブランチは TypeScript と Phaser 3 に移行した開発版です。全5戦、16種類のカード、ミオの関節アニメーションと被弾時の専用イラストを引き継ぎました。v1とはセーブデータを分けています。
+v2は TypeScript と Phaser 3 で開発中です。セーブデータはv1と別に保存されます。[技術スタックとミオの動きの仕組み](#技術スタック)も紹介しています。
 
 - **v2を遊ぶ**　以下の手順で起動するか、ビルド後の `dist/index.html` を開いてください。
 - **[安定版 v1.0.0 をダウンロード](https://github.com/Ruu5LP/noise-break/releases/download/v1.0.0/NOISE-BREAK.html)**　v1の単体HTMLです。
@@ -18,7 +18,7 @@
 Node.js 22.12 以降と npm を用意します。
 
 ```sh
-git clone --branch codex/v2-phaser https://github.com/Ruu5LP/noise-break.git
+git clone https://github.com/Ruu5LP/noise-break.git
 cd noise-break
 npm ci
 npm run dev
@@ -61,6 +61,27 @@ npm run dev
 ## 中断と再開
 
 「中断」でタイトルに戻り、「続きから」で再開できます。進行状況はブラウザのローカルストレージに自動保存されます。保存枠は1つです。同じブラウザで同じファイルを開いてください。保存を制限している環境やファイルの移動後は、再開できないことがあります。
+
+## 技術スタック
+
+ゲームの処理はすべてブラウザ内で完結します。ビルド済みのHTMLには画像とゲームエンジンも含まれているため、オフラインで遊べます。
+
+| 技術 | このゲームでの役割 |
+| --- | --- |
+| TypeScript 5.9 | [カード効果、ターン進行、勝敗判定](src/systems/run.ts)を描画から分離 |
+| Phaser 3.90 | [戦闘シーン](src/scenes/Battle.ts)の描画、音波の移動、[火花やカメラの振動](src/effects/hits.ts) |
+| Canvas 2D・逆運動学（IK） | [ミオの関節アニメーション](src/characters/mio.ts)と足の接地 |
+| HTML・CSS | [手札やメニュー](src/main.ts)の操作と[画面幅に応じたレイアウト](src/style.css) |
+| Web Audio API | [BGMと効果音](src/audio/music.ts)をリアルタイムに合成 |
+| localStorage | [中断した冒険とクリア記録](src/systems/save.ts)をブラウザに保存 |
+| Vite 7・vite-plugin-singlefile | 開発サーバーの起動と[単体HTMLの生成](vite.config.ts) |
+| Node.js 標準テストランナー・tsx | [カードの組み合わせやボス撃破までの進行](tests/run.test.ts)を自動テスト |
+
+### ミオの動きの仕組み
+
+キャラクター、敵、背景にはAIで生成したイラストを使っています。ミオの[パーツ画像](rig.png)は頭、髪、胴体、腕、脚などに分かれています。待機中は呼吸に合わせて肩が上下し、髪は少し遅れて揺れます。腰を落とすときは、足首の位置を固定して膝の曲がりを計算するので、靴が地面を滑りません。
+
+攻撃時は腕を伸ばし、手のひらの座標から音波を飛ばします。被弾の瞬間だけ[腕を交差して身を守る専用イラスト](poses.png)に切り替え、膝を曲げて踏ん張る動作から関節アニメーションに戻します。
 
 ## テストと単体HTMLの生成
 
