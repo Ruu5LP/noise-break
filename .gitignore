@@ -1,2 +1,4 @@
 NOISE-BREAK.html
 .DS_Store
+node_modules/
+dist/

@@ -1,14 +1,28 @@
-# NOISE BREAK
+# NOISE BREAK 2.0 α
 
 音を失った東京で、ミオの最後の放送が始まる。敵の攻撃を読み、カードを重ね、必殺技で放送塔を取り戻す全5戦のデッキ構築型カードゲームです。
 
-**[ゲームをダウンロード（単体HTML・約26 MB）](https://github.com/Ruu5LP/noise-break/releases/latest/download/NOISE-BREAK.html)**　｜　[リリース一覧](https://github.com/Ruu5LP/noise-break/releases)
+このブランチは TypeScript と Phaser 3 に移行した開発版です。全5戦、16種類のカード、ミオの関節アニメーションと被弾時の専用イラストを引き継ぎました。v1とはセーブデータを分けています。
 
-保存した `NOISE-BREAK.html` をブラウザで開き、「ゲーム開始」を押してください。音は初期設定でオフです。戦闘中に「音 OFF」を押すとBGMと効果音が流れます。
+- **v2を遊ぶ**　以下の手順で起動するか、ビルド後の `dist/index.html` を開いてください。
+- **[安定版 v1.0.0 をダウンロード](https://github.com/Ruu5LP/noise-break/releases/download/v1.0.0/NOISE-BREAK.html)**　v1の単体HTMLです。
+
+## v2の起動
+
+Node.js 22.12 以降と npm を用意します。
+
+```sh
+git clone --branch codex/v2-phaser https://github.com/Ruu5LP/noise-break.git
+cd noise-break
+npm ci
+npm run dev
+```
+
+ターミナルに表示されたローカルURLを開き、「ゲーム開始」を押します。「音 OFF」を押すとBGMと効果音が流れます。
 
 ![夕暮れの屋上で、ミオが音波を放ち、ノイズコアの反撃を受けて構え直す戦闘アニメーション](docs/battle.gif)
 
-*ゲームの描画コードで再構成した戦闘シーン。実際のプレイ画面では下に手札と操作ボタンが並びます。*
+*v1の描画コードで再構成した戦闘シーン。実際のプレイ画面では下に手札と操作ボタンが並びます。*
 
 ## 最初のターン
 
@@ -46,14 +60,23 @@
 
 「中断」でタイトルに戻り、「続きから」で再開できます。進行状況はブラウザのローカルストレージに自動保存されます。保存枠は1つです。同じブラウザで同じファイルを開いてください。保存を制限している環境やファイルの移動後は、再開できないことがあります。
 
-## ソースから遊ぶ
-
-リポジトリのZIPを展開し、画像を同じフォルダに置いたまま `index.html` を開きます。ビルドやパッケージのインストールは不要です。ローカルサーバーを使う場合は、プロジェクトのディレクトリで次を実行してください。
+## テストと単体HTMLの生成
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1
+npm test
+npm run build
 ```
 
-[http://127.0.0.1:8000](http://127.0.0.1:8000) を開きます。
+ビルド時にTypeScriptの型チェックを行い、Phaser、ゲーム本体、画像を `dist/index.html` にまとめます。このファイルだけでオフラインでも起動できます。リポジトリ直下の `index.html` は開発用の入口です。
 
-ゲーム本体はHTML、CSS、JavaScriptで実装しています。ミオの待機と攻撃にはCanvasで描画する関節アニメーションを使い、被弾の瞬間は専用のイラストに切り替えます。BGMと効果音はWeb Audio APIで生成します。
+## 主なファイル
+
+| ファイル | 役割 |
+| --- | --- |
+| `src/main.ts` | タイトル、手札、報酬、ルート選択 |
+| `src/scenes/Battle.ts` | Phaserの戦闘シーンと演出の進行 |
+| `src/characters/mio.ts` | ミオの関節、まばたき、被弾ポーズ |
+| `src/effects/hits.ts` | 火花、カメラ振動、ダメージ表示 |
+| `src/cards/catalog.ts`、`src/enemies/zones.ts` | カードと敵のデータ |
+| `src/systems/run.ts`、`src/systems/save.ts` | 戦闘ルール、ゲーム進行、保存 |
+| `src/audio/music.ts` | Web Audio APIによるBGMと効果音 |
